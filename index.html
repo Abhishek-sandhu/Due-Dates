@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Reminder App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Smart Reminder App</h1>
+        <button id="theme-toggle">🌙</button>
+    </header>
+
+    <main>
+        <section id="add-reminder">
+            <h2>Add New Reminder</h2>
+            <form id="reminder-form">
+                <input type="text" id="title" placeholder="Reminder Title" required>
+                <input type="date" id="date" required>
+                <input type="time" id="time" required>
+                <select id="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <textarea id="notes" placeholder="Notes (optional)"></textarea>
+                <button type="submit">Add Reminder</button>
+            </form>
+            <div id="form-errors"></div>
+        </section>
+
+        <section id="stats">
+            <div class="stat-card glass">
+                <div class="stat-number" id="total-reminders">0</div>
+                <div class="stat-label">Total Reminders</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number" id="pending-reminders">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number" id="completed-reminders">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number" id="high-priority">0</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+        </section>
+
+        <section id="search-filter">
+            <input type="text" id="search" placeholder="🔍 Search reminders...">
+            <select id="filter">
+                <option value="all">📋 All Reminders</option>
+                <option value="completed">✅ Completed</option>
+                <option value="pending">⏳ Pending</option>
+                <option value="high">🚨 High Priority</option>
+                <option value="today">📅 Today's Reminders</option>
+            </select>
+        </section>
+
+        <section id="reminders">
+            <!-- Reminder cards will be inserted here -->
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
